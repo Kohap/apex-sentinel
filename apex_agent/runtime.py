@@ -141,7 +141,7 @@ def grok_command_records(events_path):
 
 def grok_session_commands(workspace, session_id, home=None):
     """Read completed bash calls from a Grok session transcript."""
-    if not session_id:
+    if not session_id or not isinstance(session_id,str) or Path(session_id).name!=session_id or session_id in {".",".."}:
         return []
     encoded = quote(str(Path(workspace).resolve()), safe="")
     session = Path(home or Path.home()) / ".grok" / "sessions" / encoded / session_id
@@ -158,7 +158,7 @@ def grok_session_commands(workspace, session_id, home=None):
 
 
 def grok_session_events(workspace, session_id, home=None):
-    if not session_id:
+    if not session_id or not isinstance(session_id,str) or Path(session_id).name!=session_id or session_id in {".",".."}:
         return None
     encoded = quote(str(Path(workspace).resolve()), safe="")
     updates = Path(home or Path.home()) / ".grok" / "sessions" / encoded / session_id / "updates.jsonl"
@@ -257,8 +257,8 @@ def _exit_from_output(output):
         try:
             return int(first.split(":", 1)[1].strip().split()[0])
         except (ValueError, IndexError):
-            return 0
-    return 0
+            return 1
+    return 1  # unknown exit is not success
 
 
 def _load_json_object(text):
@@ -340,7 +340,7 @@ class CodexRuntime:
 class GrokRuntime:
     """Headless Grok CLI adapter (`grok -p` / `--prompt-file`)."""
 
-    def __init__(self, binary="grok", sandbox="off", max_turns=40):
+    def __init__(self, binary="grok", sandbox="workspace", max_turns=40):
         self.binary = resolve_grok(binary)
         self.name = "grok"
         self.sandbox = sandbox
