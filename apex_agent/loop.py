@@ -17,6 +17,9 @@ def fingerprint(state):
         "findings": sorted((f["id"], f["status"]) for f in state.get("findings", [])),
         "coverage": sorted((c["surface"], c["file"], c["status"]) for c in state.get("coverage", [])),
         "blockers": sorted(state.get("blockers", [])),
+        "summary": state.get("summary",""), "next": sorted(state.get("next_steps",[])),
+        "findings_detail": sorted((f["id"],f.get("severity",""),f.get("title","")) for f in state.get("findings",[])),
+        "coverage_detail": sorted((c["surface"],c.get("details","")) for c in state.get("coverage",[])),
     }
     return hashlib.sha256(json.dumps(view, sort_keys=True).encode()).hexdigest()
 
