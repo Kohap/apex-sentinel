@@ -23,6 +23,8 @@ command -v git >/dev/null || { echo "git required"; exit 1; }
 command -v python3 >/dev/null || { echo "python3 required"; exit 1; }
 
 copy_tree() {
+  case "$2" in ""|"/"|"$HOME"|"$HOME"/) echo "refusing unsafe update destination: $2" >&2; return 1;; esac
+  [ -L "$2" ] && { echo "refusing symlinked destination: $2" >&2; return 1; }
   # copy_tree SRC DEST  — replace DEST contents, keep DEST/.git if present
   local SRC="$1" DEST="$2"
   mkdir -p "$DEST"

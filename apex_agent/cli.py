@@ -52,8 +52,8 @@ def parser():
                              help="Loop mode: stop after N consecutive passes with no change in findings/coverage (default: 2)")
         command.add_argument("--loop-budget", type=positive,
                              help="Loop mode: maximum total seconds across all passes")
-        command.add_argument("--sandbox", default="off",
-                             help="Grok sandbox profile: off (default; use when bubblewrap is missing), workspace, read-only, strict (ignored for Codex)")
+        command.add_argument("--sandbox", choices=("off","workspace","read-only","strict"), default="workspace",
+                             help="Grok sandbox profile (default: workspace; off only when bubblewrap is missing, ignored for Codex)")
     for name in ("status", "report"):
         command = sub.add_parser(name, help="Read saved audit status" if name == "status" else "Regenerate report from saved controller state")
         command.add_argument("run", type=Path)
@@ -61,15 +61,17 @@ def parser():
 
 
 def make_runtime(args):
+    if getattr(args,"sandbox","workspace")=="off":
+        print("apex: warning: Grok sandbox off; model code runs unsandboxed",file=sys.stderr)
     runtime = getattr(args, "runtime", "auto")
     if runtime == "grok":
         binary = doctor_grok(args.grok)
-        return GrokRuntime(binary, sandbox=getattr(args, "sandbox", "off"))
+        return GrokRuntime(binary, sandbox=getattr(args, "sandbox", "workspace"))
     if runtime == "codex":
         return CodexRuntime(doctor(args.codex))
     name, binary = doctor_auto(args.grok, args.codex)
     if name == "grok":
-        return GrokRuntime(binary, sandbox=getattr(args, "sandbox", "off"))
+        return GrokRuntime(binary, sandbox=getattr(args, "sandbox", "workspace"))
     return CodexRuntime(binary)
 
 
@@ -125,7 +127,7 @@ def main(argv=None):
         if result.get("error"):
             print(result["error"])
         return 0 if result["status"] == "COMPLETE_SCOPED" else 2
-    except (ValueError, OSError, RuntimeError) as exc:
+    except (ValueError, OSError, RuntimeError, TimeoutError) as exc:
         print(f"apex: {exc}", file=sys.stderr)
         return 1
 

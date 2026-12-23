@@ -106,7 +106,7 @@ Each pass is a normal invocation bounded by `--max-rounds`, `--timeout` and `--b
 with the same gates and evidence rules. The loop stops when the audit is complete,
 blocked or interrupted, after `--stall` passes with no change in findings, coverage or
 blockers (default 2), or when `--loop-budget` seconds run out. The default `--loop 1`
-matches 2.1.0 behaviour.
+matches 2.2.0 behaviour.
 
 ## How the agent works
 
@@ -173,8 +173,7 @@ a follow-up round.
 ## Boundaries and current limitations
 
 - Codex runs use a workspace-write sandbox and disable shell network access.
-  Grok defaults to `--sandbox off` (no bubblewrap). Pass `--sandbox workspace`
-  or `strict` when `bwrap` is installed. Global skill descriptions may still be
+  Grok defaults to `--sandbox workspace`. Pass `--sandbox off` only when bubblewrap is missing; Apex warns because model code then runs unsandboxed. Global skill descriptions may still be
   supplied by the selected CLI; the audit prompt does not invoke those skills.
 - Reproductions use installed local tools and synthetic data. Missing dependencies,
   unavailable contract forks, or services produce blockers. There is no automatic
@@ -190,7 +189,7 @@ a follow-up round.
   mathematically prove exploit semantics, prevent every model error, or certify
   whole-project security. Findings still merit human review. Hashes support
   traceability; they are not tamper-proof attestations.
-- This first version audits source snapshots. It does not include browser-based
+- Apex audits source snapshots. It does not include browser-based
   frontend testing, automatic environment provisioning, or automatic patching.
 
 ## Local evaluation

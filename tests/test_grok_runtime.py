@@ -90,7 +90,7 @@ args = sys.argv[1:]
 prompt = Path(args[args.index("--prompt-file") + 1]).read_text()
 assert "adapter fixture prompt" in prompt
 cwd = Path(args[args.index("--cwd") + 1])
-assert args[args.index("--sandbox") + 1] == "off"
+assert args[args.index("--sandbox") + 1] == "workspace"
 assert "--json-schema" in args
 home = Path(os.environ["HOME"])
 session_id = "11111111-1111-1111-1111-111111111111"

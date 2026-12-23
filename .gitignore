@@ -7,3 +7,5 @@ build/
 dist/
 .venv/
 .apex-runs/
+*.ledger.json
+*-apex-*/

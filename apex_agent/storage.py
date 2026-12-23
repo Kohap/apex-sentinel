@@ -41,9 +41,15 @@ def contained(root, relative):
 
 
 def secret_name(name):
-    return ((name.startswith(".env") and name not in {".env.example", ".env.sample", ".env.template"})
-            or name.endswith((".pem", ".key", ".p12", ".pfx"))
-            or name in {"id_rsa", "id_ed25519", ".npmrc", ".netrc"})
+    n=name.lower()
+    return ((n.startswith(".env") and n not in {".env.example", ".env.sample", ".env.template"})
+            or n.endswith((".pem", ".key", ".p12", ".pfx", ".keystore", ".jks"))
+            or n in {"id_rsa","id_ed25519","id_ecdsa","id_dsa",".npmrc",".netrc",".pypirc",".envrc","credentials.json","kubeconfig","auth.json"})
+
+import re as _re
+_SECRET_CONTENT=_re.compile(rb"(-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36,}|xox[baprs]-[A-Za-z0-9-]{10,})")
+def secret_content(data):
+    return bool(_SECRET_CONTENT.search(data[:200000]))
 
 
 def snapshot(source, destination, max_files=20000, max_bytes=100_000_000):
@@ -80,6 +86,8 @@ def snapshot(source, destination, max_files=20000, max_bytes=100_000_000):
             excluded.append({"file": name, "reason": "larger than 2 MB"})
             continue
         data = original.read_bytes()
+        if secret_content(data):
+            excluded.append({"file": name, "reason": "credential-like content"}); continue
         if len(hashes) >= max_files or total + len(data) > max_bytes:
             raise ValueError("Snapshot exceeds size limit; use a narrower repository directory")
         dest = destination / rel
@@ -107,5 +115,6 @@ def snapshot_unchanged(root, manifest):
             p = Path(base) / name
             if p.is_symlink():
                 return False
+            if not p.is_file(): return False
             actual[str(p.relative_to(root))] = digest(p.read_bytes())
     return actual == manifest["files"]

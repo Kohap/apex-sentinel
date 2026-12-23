@@ -3,7 +3,10 @@ import re
 
 from contextlib import contextmanager
 from datetime import datetime, timezone
-import fcntl
+try:
+    import fcntl
+except ImportError:  # Windows
+    fcntl=None
 import json
 from pathlib import Path
 import time
@@ -20,6 +23,8 @@ def now():
 
 @contextmanager
 def lock(run_dir):
+    if fcntl is None:
+        raise ValueError("Apex requires macOS or Linux (fcntl locking unavailable on this platform)")
     with (Path(run_dir) / ".lock").open("w") as handle:
         try:
             fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -37,7 +42,7 @@ LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 def onchain_config(fork_url=None, chain_id=None, block=None, addresses=None):
     """Validate opt-in on-chain mode. Only a local (loopback) fork RPC is accepted."""
     if not fork_url:
-        if chain_id or block or addresses:
+        if chain_id is not None or block is not None or addresses:
             raise ValueError("--chain-id, --fork-block and --address require --fork-url")
         return None
     from urllib.parse import urlparse
@@ -45,6 +50,9 @@ def onchain_config(fork_url=None, chain_id=None, block=None, addresses=None):
     if parsed.scheme not in ("http", "https", "ws", "wss") or parsed.hostname not in LOOPBACK:
         raise ValueError("--fork-url must point at a local fork on loopback (e.g. http://127.0.0.1:8545); "
                          "start one with: anvil --fork-url <rpc> --fork-block-number <n>")
+    if chain_id is not None and chain_id<=0: raise ValueError("--chain-id must be positive")
+    if block is not None and block<0: raise ValueError("--fork-block must be non-negative")
+    if parsed.username or parsed.password: raise ValueError("--fork-url must not contain credentials")
     bad = [a for a in addresses or [] if not re.fullmatch(r"0x[0-9a-fA-F]{40}", a)]
     if bad:
         raise ValueError("Invalid contract address: " + ", ".join(bad))
