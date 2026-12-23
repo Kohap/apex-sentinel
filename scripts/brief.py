@@ -54,7 +54,7 @@ def main():
     brain = Path(a.brain).expanduser()
     bootstrap(brain)
 
-    print(f"# APEX SENTINEL BRIEF — {date.today().isoformat()} (v1.3.0)")
+    print(f"# APEX SENTINEL BRIEF — {date.today().isoformat()} (legacy v1)")
     print(f"\nLayer: {a.layer}. Ragnarok: v4 (SYNTHESIS OPEN after thin map).")
     print("Intent: 'investigate X' / 'keep hunting' after OPEN = residual P8, not a new P0.")
     print("'audit skill' = Apex Sentinel, not the bug-ai-auditor stub.")
