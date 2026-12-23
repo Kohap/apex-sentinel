@@ -31,7 +31,8 @@ def prompt_block(path):
              "Hunt new ground first. If you reach a listed defect again, report it in full",
              "with fresh evidence: it is still present. Do not mark it confirmed from this list.", ""]
     for e in sorted(entries, key=lambda e: (e["file"], e["title"])):
-        lines.append(f"- [{e['last_status']}/{e['severity']}] {e['file']}:{e['line']} {e['title']} "
+        clean=lambda v:" ".join(str(v).split())[:200]
+        lines.append(f"- [{clean(e['last_status'])}/{clean(e['severity'])}] {clean(e['file'])}:{e['line']} {clean(e['title'])} "
                      f"(seen in {len(e['runs'])} run(s))")
     return "\n".join(lines) + "\n"
 
@@ -49,7 +50,8 @@ def update(path, state, run_dir):
         if run not in e["runs"]:
             e["runs"].append(run)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
+    import os,tempfile
+    fd,tmpname=tempfile.mkstemp(dir=path.parent,prefix=path.name+".",suffix=".tmp"); os.close(fd); tmp=Path(tmpname)
     tmp.write_text(json.dumps(data, indent=2) + "\n")
     tmp.replace(path)
     return len(data["entries"])
