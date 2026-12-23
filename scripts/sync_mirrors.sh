@@ -9,6 +9,8 @@ NAME=$(basename "$CANON")
 MIRRORS="$HOME/.claude/skills $HOME/.codex/skills $HOME/.config/opencode/skills $HOME/.grok/skills"
 for M in $MIRRORS; do
   DEST="$M/$NAME"
+  case "$DEST" in "$HOME"/.claude/skills/*|"$HOME"/.codex/skills/*|"$HOME"/.config/opencode/skills/*|"$HOME"/.grok/skills/*) ;; *) echo "refusing unsafe mirror: $DEST" >&2; exit 1;; esac
+  [ -L "$DEST" ] && { echo "refusing symlinked mirror: $DEST" >&2; exit 1; }
   [ "$DEST" = "$CANON" ] && continue
   # skip if parent skills dir doesn't exist (don't create unused loaders)
   [ -d "$M" ] || continue
