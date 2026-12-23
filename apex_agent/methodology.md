@@ -118,3 +118,25 @@ In verify/follow-up rounds, re-open the source and run each proposed confirmed
 finding's reproduction again. Try to disprove it. Do not merely repeat the previous
 answer. Evidence must come from this round for every confirmed finding.
 The controller controls completion, output files, and resume state.
+
+## Discipline gates
+
+- Coverage is reported against its denominator: reviewed plus tested over
+  every surface considered. Blocked and unreviewed surfaces stay visible;
+  partial coverage never reads as a clean result.
+- Every candidate carries an impact premise before severity is claimed:
+  who loses, what they lose, a numeric bound, and the honest prerequisite.
+  Privileged, grief-only, theoretical, or interaction-dependent impact caps
+  severity below the headline number; the program table governs.
+- Hold at most two live contradiction cards at a time. Each states an
+  impossible state, who extracts what value, a witness that compiles to an
+  assertion, and a recorded kill attempt.
+- Before pushing a report, all kill gates pass: in scope, reachable,
+  prerequisite honest, no existing protection, control case, concrete
+  value, not duplicate, program fit. Any failure kills the claim; any
+  unresolved gate holds it.
+- Deduplicate by location plus root cause, not by title. Retitling a known
+  issue does not make it new.
+- Choose targets barbell style: steady winnable base flow plus a small
+  number of high payout swings, scored by payout, crowding, fit, fee, and
+  deadline. Missing numbers score as zero, never as optimism.

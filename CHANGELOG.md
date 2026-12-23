@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Discipline gates (`apex_agent/discipline.py`, original implementation):
+  coverage denominator ledger wired into the report, impact premise
+  (who loses what, numeric bound, honest prerequisite) with severity caps
+  for privileged, grief-only, theoretical, and interaction-dependent
+  impact, contradiction cards capped at two live with asserting witnesses,
+  eight kill gates (fail kills, unresolved holds), duplicate exclusion by
+  location plus root cause, barbell target selection scored by payout,
+  crowding, fit, fee, and deadline, and an evidence gate requiring scope
+  proof, prerequisite, runnable PoC, kill attempt, duplicate check, and
+  program severity mapping before a report is pushed.
+
 - Autonomous loop mode: `--loop N` on `audit` and `resume` chains up to N ordinary
   passes, each still capped by `--max-rounds`, `--timeout` and `--budget`. A pass is a
   plain `run_agent` call, so gates, evidence capture and snapshot checks are unchanged.

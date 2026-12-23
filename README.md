@@ -64,6 +64,11 @@ they are not token or spending caps.
 - **Confidence score:** each finding lists `confidence_deductions` (partial_path −20,
   bounded_impact −15, specific_state −10) from a base of 100. The report prints the
   score and flags repairs scoring under 75 as needing a full trace.
+- **Discipline gates:** coverage denominator ledger, impact premise with
+  severity bound, at most two live contradiction cards with asserting
+  witnesses, eight kill gates, duplicate exclusion, barbell target
+  selection, and an evidence gate that must pass before a report is pushed
+  (`apex_agent/discipline.py`).
 - **Known-findings ledger:** `--ledger PATH` keeps findings across audits and resumes
   in an atomic JSON file keyed by file and title, with first/last seen, status,
   severity, line, and runs. Apex hunts new ground and re-reports known defects only
