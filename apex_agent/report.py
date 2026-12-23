@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from .discipline import coverage_ledger
 from .schema import confidence, CONFIDENCE_THRESHOLD
 
 from .storage import write_json
@@ -44,7 +45,7 @@ def render(state):
     for f in others:
         lines += [f"- **{f['id']} — {f['status']}: {f['title']}**",
                   f"  {f['falsification'] if f['status'] == 'dismissed' else f['next_action']}"]
-    lines += ["", "## Coverage", ""]
+    lines += ["", "## Coverage", "", coverage_ledger(state["coverage"])["honest_summary"] + ".", ""]
     for c in state["coverage"]:
         lines += [f"- **{c['status']} — {c['surface']}** (`{c['file']}`): {c['details']}"]
     if not state["coverage"]:
