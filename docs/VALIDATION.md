@@ -4,7 +4,7 @@
 
 Run `python3 -m unittest discover -s tests -v`.
 
-Local result on 16 September 2026: **32 tests passed**. A clean virtual-environment
+Historical local result on 16 September 2026: 32 tests passed; current suite has 56 test methods (re-verify before citing). A clean virtual-environment
 package installation, console entrypoint, bundled methodology, and skill metadata
 were also checked. GitHub Actions runs the suite on macOS and Linux with Python
 3.10 and 3.12; consult the workflow result for remote status.
